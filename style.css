@@ -231,18 +231,16 @@ body {
   text-align: center;
 }
 
-.section-footer {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  margin-top: 3rem;
-  text-align: center;
-}
 
 /* Project Grid */
 .project-grid {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(2, 1fr);
+}
+
+.project-card--wide {
+  grid-column: 1 / -1;
 }
 
 .project-card {
@@ -264,10 +262,6 @@ body {
   border-color: var(--accent);
   box-shadow: 0 10px 30px -10px rgb(0 0 0 / 50%);
   transform: translateY(-4px);
-}
-
-.project-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .stretched-link::after {
@@ -702,3 +696,26 @@ span.btn {
   margin-bottom: 1rem;
 }
 
+
+/* Roadmap task lists (embedded) */
+.markdown-body .task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.markdown-body .task-list-item {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body .task-list-item label {
+  align-items: flex-start;
+  cursor: default;
+  display: inline-flex;
+  gap: 0.6rem;
+}
+
+.markdown-body .task-list-item input[type="checkbox"] {
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+  margin-top: 0.25rem;
+}

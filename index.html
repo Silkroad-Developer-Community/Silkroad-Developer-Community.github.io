@@ -23,7 +23,7 @@
             <i data-lucide="menu"></i>
           </button>
           <ul class="nav-links">
-            <li><a href="#tools" class="nav-link">Tools</a></li>
+            <li><a href="#" class="nav-link">Home</a></li>
             <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
             <li><a href="#governance" class="nav-link">Governance</a></li>
             <li><a href="https://discord.gg/FEmNcz7QwP" target="_blank" class="nav-link">Discord</a></li>
@@ -34,24 +34,16 @@
 
       <main>
         <div id="home-view">
-          <section id="roadmap-teaser" class="content-section teaser-section">
-            <div class="container teaser-container">
-              <div class="teaser-header">
-                <h2 class="section-title">Community Roadmap</h2>
-                <a href="#roadmap" class="btn btn-sm btn-secondary">View Full Roadmap →</a>
-              </div>
-              <div id="roadmap-teaser-content" class="teaser-content">
-                <div class="loading-state">
-                  <p>Loading Roadmap...</p>
-                </div>
-              </div>
+          <section class="community content-section">
+            <div class="container community-container">
+              <p>Our community is active and welcoming. Join our Discord server to get announcements and report bugs.</p>
+              <a href="https://discord.gg/FEmNcz7QwP" target="_blank" class="btn btn-discord">Join Discord</a>
             </div>
           </section>
-
           <section class="projects content-section" id="projects">
             <div class="container">
               <div class="project-grid">
-                <div class="project-card" data-repo="Silkroad-Developer-Community/OasisBot" data-asset-pattern="OasisBot-Setup-*.zip">
+                <div class="project-card project-card--wide" data-repo="Silkroad-Developer-Community/OasisBot" data-asset-pattern="OasisBot-Setup-*.zip">
                   <a href="https://github.com/Silkroad-Developer-Community/OasisBot" class="stretched-link" aria-label="OasisBot Source Code"></a>
                   <div class="project-header">
                     <h3>OasisBot</h3>
@@ -63,7 +55,6 @@
                     <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
                     <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
                   </div>
-                  <p>Loading description...</p>
                   <div class="project-actions">
                     <div class="download-row"></div>
                     <div class="project-links links-row">
@@ -94,7 +85,6 @@
                     <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
                     <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
                   </div>
-                  <p>Loading description...</p>
                   <div class="project-actions">
                     <div class="download-row"></div>
                     <div class="project-links links-row">
@@ -116,7 +106,26 @@
                     <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
                     <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
                   </div>
-                  <p>Loading description...</p>
+                  <div class="project-actions">
+                    <div class="download-row"></div>
+                    <div class="project-links links-row">
+                      <span class="btn btn-sm btn-secondary">Source</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-card project-card--wide" data-repo="OpenVSRO/OpenVSRO">
+                  <a href="https://github.com/OpenVSRO/OpenVSRO" class="stretched-link" aria-label="OpenVSRO Source Code" target="_blank"></a>
+                  <div class="project-header">
+                    <h3>OpenVSRO</h3>
+                    <span class="project-status">Loading...</span>
+                  </div>
+                  <div class="project-stats">
+                    <div class="stat-item" title="Stars"><i data-lucide="star"></i><span class="stat-value">--</span></div>
+                    <div class="stat-item" title="Forks"><i data-lucide="git-fork"></i><span class="stat-value">--</span></div>
+                    <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
+                    <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
+                  </div>
                   <div class="project-actions">
                     <div class="download-row"></div>
                     <div class="project-links links-row">
@@ -137,7 +146,6 @@
                     <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
                     <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
                   </div>
-                  <p>Loading description...</p>
                   <div class="project-actions">
                     <div class="download-row"></div>
                     <div class="project-links links-row">
@@ -158,7 +166,6 @@
                     <div class="stat-item" title="Issues"><i data-lucide="circle-dot"></i><span class="stat-value">--</span></div>
                     <div class="stat-item" title="Latest Release"><i data-lucide="calendar"></i><span class="stat-value">--</span></div>
                   </div>
-                  <p>Loading description...</p>
                   <div class="project-actions">
                     <div class="download-row"></div>
                     <div class="project-links links-row">
@@ -167,17 +174,6 @@
                   </div>
                 </div>
               </div>
-              <div class="section-footer">
-                <p>More soon!</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="community content-section">
-            <div class="container community-container">
-              <h2 class="section-title">Join the Conversation</h2>
-              <p>Our community is active and welcoming. Join our Discord server to get announcements and report bugs.</p>
-              <a href="https://discord.gg/FEmNcz7QwP" target="_blank" class="btn btn-discord">Join Discord</a>
             </div>
           </section>
         </div>
@@ -204,9 +200,81 @@
                 <a href="#" class="btn btn-secondary btn-sm">← Back to Home</a>
               </div>
               <div id="roadmap-content" class="markdown-body">
-                <div class="loading-state">
-                  <p>Loading Roadmap Documentation...</p>
-                </div>
+                <h1>Roadmap</h1>
+                <details open>
+                  <summary>
+                    <h2><a href="https://github.com/Silkroad-Developer-Community/OasisBot">OasisBot</a></h2>
+                  </summary>
+                  <details open>
+                    <summary><h3>Improvements</h3></summary>
+                    <ul class="task-list">
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> SQLite based storage</label>
+                      </li>
+                    </ul>
+                  </details>
+                  <details open>
+                    <summary><h3>Known Bugs</h3></summary>
+                    <ul class="task-list">
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Conflict between speed potions and skills</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Conflict between Chinese and European pain quotas</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> The bot sometimes incorrectly calculates the cooldowns for the Reflect and Devil’s Spirit skills</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Storing overly specific skill IDs in the profile and scripts (breaks when leveling up)</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Attacks are not canceled correctly when the bot is stopped (the bot continues to auto-attack)</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Relogin sometimes infinitely retrying after gateway connection closed (probably only rusro related, logs on 2e797e5)</label>
+                      </li>
+                    </ul>
+                  </details>
+                  <details open>
+                    <summary><h3>Long Term Plan, v3</h3></summary>
+                    <ul class="task-list">
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Complete removal of SDUI</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Communication protocol, <a href="https://github.com/myildirimofficial/OasisBot/pull/953">prior work</a></label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> WebView wrapper</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Tauri executable</label>
+                      </li>
+                      <li class="task-list-item">
+                        <label><input type="checkbox" disabled /> Auto-quests</label>
+                      </li>
+                    </ul>
+                  </details>
+                </details>
+                <details open>
+                  <summary>
+                    <h2><a href="https://github.com/Silkroad-Developer-Community/Silkroad-NavLink">Silkroad-NavLink</a></h2>
+                  </summary>
+                  <ul class="task-list">
+                    <li class="task-list-item">
+                      <label><input type="checkbox" disabled /> Map completion</label>
+                    </li>
+                  </ul>
+                </details>
+                <details open>
+                  <summary><h2>Other</h2></summary>
+                  <ul class="task-list">
+                    <li class="task-list-item">
+                      <label><input type="checkbox" disabled /> Repo &amp; site for community plugins</label>
+                    </li>
+                  </ul>
+                </details>
               </div>
             </div>
           </section>

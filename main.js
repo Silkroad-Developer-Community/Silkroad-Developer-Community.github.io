@@ -17,17 +17,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hash === "#governance") {
       showView(governanceView, "Governance | Silkroad Developer Community", fetchAndRenderInfo);
     } else if (hash === "#roadmap") {
-      showView(roadmapView, "Roadmap | Silkroad Developer Community", fetchAndRenderRoadmap);
+      showView(roadmapView, "Roadmap | Silkroad Developer Community");
     } else if (hash === "#tools") {
-      showView(homeView, "Silkroad Developer Community", () => {
-        fetchAndRenderRoadmapTeaser();
-        setTimeout(() => {
-          const toolsSection = document.getElementById("tools");
-          if (toolsSection) toolsSection.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      });
+      showView(homeView, "Silkroad Developer Community");
+      setTimeout(() => {
+        const toolsSection = document.getElementById("tools");
+        if (toolsSection) toolsSection.scrollIntoView({ behavior: "smooth" });
+      }, 100);
     } else {
-      showView(homeView, "Silkroad Developer Community", fetchAndRenderRoadmapTeaser);
+      showView(homeView, "Silkroad Developer Community");
     }
   }
 
@@ -64,60 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  async function fetchAndRenderRoadmap() {
-    const ROADMAP_URL =
-      "https://raw.githubusercontent.com/Silkroad-Developer-Community/ROADMAP/refs/heads/main/README.md";
-    if (roadmapContent.classList.contains("loaded")) return;
 
-    try {
-      const response = await fetch(ROADMAP_URL);
-      if (!response.ok) throw new Error("Failed to fetch roadmap");
-      const mdText = await response.text();
-
-      roadmapContent.innerHTML = marked.parse(mdText);
-      roadmapContent.classList.add("loaded");
-      if (window.lucide) window.lucide.createIcons();
-    } catch (e) {
-      console.error("Error rendering roadmap:", e);
-      roadmapContent.innerHTML = `<div class="error-state">Failed to load roadmap. <a href="${ROADMAP_URL}" target="_blank">Raw on GitHub</a></div>`;
-    }
-  }
-
-  async function fetchAndRenderRoadmapTeaser() {
-    const ROADMAP_URL =
-      "https://raw.githubusercontent.com/Silkroad-Developer-Community/ROADMAP/refs/heads/main/README.md";
-    if (roadmapTeaserContent.classList.contains("loaded")) return;
-
-    try {
-      const response = await fetch(ROADMAP_URL);
-      if (!response.ok) throw new Error("Failed to fetch roadmap");
-      const mdText = await response.text();
-
-      // Extract teaser (skip first header, take next few sections)
-      const headerMatches = Array.from(mdText.matchAll(/^#+\s/gm));
-      let teaserMd = mdText;
-
-      if (headerMatches.length > 1) {
-        // Start from second header (skip title)
-        const start = headerMatches[1].index;
-        // Take a decent chunk, but stop before it gets too long
-        const end = headerMatches.length > 5 ? headerMatches[5].index : mdText.length;
-        teaserMd = mdText.substring(start, end);
-
-        // Final trim to ensure it doesn't overflow dramatically
-        if (teaserMd.length > 800) {
-          teaserMd = teaserMd.substring(0, 800).trim() + "...";
-        }
-      }
-
-      roadmapTeaserContent.innerHTML = `<div class="markdown-body">${marked.parse(teaserMd)}</div>`;
-      roadmapTeaserContent.classList.add("loaded");
-      if (window.lucide) window.lucide.createIcons();
-    } catch (e) {
-      console.error("Error rendering roadmap teaser:", e);
-      roadmapTeaserContent.innerHTML = "<p>Unable to load roadmap highlights.</p>";
-    }
-  }
 
   window.addEventListener("hashchange", handleRouting);
   handleRouting(); // Initial check
@@ -215,12 +160,28 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateStatsUI(card, data) {
     const statusBadge = card.querySelector(".project-status");
     const container = card.querySelector(".project-stats");
-    const description = card.querySelector("p");
     const downloadRow = card.querySelector(".download-row");
     const repoHeader = card.querySelector("h3");
+    const actions = card.querySelector(".project-actions");
 
-    if (statusBadge) statusBadge.textContent = data.version;
-    if (description && data.description) description.textContent = data.description;
+    if (statusBadge) {
+      if (!data.version || data.version === "No Release") {
+        statusBadge.textContent = "";
+        statusBadge.style.display = "none";
+      } else {
+        statusBadge.textContent = data.version;
+        statusBadge.style.display = "";
+      }
+    }
+    if (data.description && actions) {
+      let description = card.querySelector(".project-description");
+      if (!description) {
+        description = document.createElement("p");
+        description.className = "project-description";
+        actions.before(description);
+      }
+      description.textContent = data.description;
+    }
 
     // Update Header with Author if external
     if (repoHeader && data.owner !== "Silkroad-Developer-Community") {
